@@ -1,8 +1,8 @@
 'use strict';
 const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('en-US'), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), key=s=>String(s).trim().toLowerCase();
-const seed=[[156222,125222],[178222,192222],[2931,2929],[2220,6767],[12367,37],[2888,1000],[100000,10000],[19000,10000],[10000,10000]].map(([wealth,strength],i)=>({name:'test'+(i+1),rank:'N/A',promoted:'N/A',wealth,strength,updated:'',history:[]}));
-let db;try{db=JSON.parse(localStorage.getItem('atlas-roster-v1'))||seed}catch{db=seed}let tab='members',busy=false,review=[],worker=null,toastTimer;
-function persist(){try{localStorage.setItem('atlas-roster-v1',JSON.stringify(db));render();return true}catch(e){toast('Storage unavailable. Export a backup before closing.');render();return false}}
+const seed=[];
+let db;try{db=JSON.parse(localStorage.getItem('atlas-roster-v2'))||seed}catch{db=seed}let tab='members',busy=false,review=[],worker=null,toastTimer;
+function persist(){try{localStorage.setItem('atlas-roster-v2',JSON.stringify(db));render();return true}catch(e){toast('Storage unavailable. Export a backup before closing.');render();return false}}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),4000)}
 function render(){
  const sums=['wealth','strength'].map(k=>db.reduce((s,r)=>s+r[k],0));
