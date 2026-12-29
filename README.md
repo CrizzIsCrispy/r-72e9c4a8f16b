@@ -1,4 +1,4 @@
-# Roster Atlas / Pages deployment
+# GPAD Database / Pages deployment
 
 Suggested repository: r-72e9c4a8f16b (public; no true access control).
 
